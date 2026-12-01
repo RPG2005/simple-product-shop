@@ -14,5 +14,7 @@
   "endOfLine": "lf",
   "htmlWhitespaceSensitivity": "css",
   "singleAttributePerLine": false,
-  "proseWrap": "preserve"
+  "proseWrap": "preserve",
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindStylesheet": "./src/index.css"
 }
