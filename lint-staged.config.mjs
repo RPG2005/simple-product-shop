@@ -4,4 +4,4 @@ export default {
   '*.css': ['stylelint --fix', 'prettier --write'],
 
   '*.{html,json,md,yml,yaml}': ['prettier --write'],
-};
+}

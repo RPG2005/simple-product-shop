@@ -42,12 +42,12 @@ Inspecciona primero package.json, lockfile, configuración ESLint, TypeScript, V
 
 ```ts
 export interface CartItem {
-  readonly price: number;
-  readonly quantity: number;
+  readonly price: number
+  readonly quantity: number
 }
 
 export function calculateSubtotal(items: readonly CartItem[]): number {
-  return items.reduce((subtotal, { price, quantity }) => subtotal + price * quantity, 0);
+  return items.reduce((subtotal, { price, quantity }) => subtotal + price * quantity, 0)
 }
 ```
 
