@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "editorconfig.editorconfig",
+    "stylelint.vscode-stylelint",
+    "bradlc.vscode-tailwindcss",
+    "usernamehw.errorlens",
+    "vitest.explorer"
+  ]
+}
