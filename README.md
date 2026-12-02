@@ -4,8 +4,10 @@ Sample React and TypeScript shop built with Vite.
 
 ## Development
 
+Use Node.js 24.17.0 and pnpm 10.18.3. CI reads both versions from [package.json](./package.json).
+
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 

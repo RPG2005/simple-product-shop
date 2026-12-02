@@ -1,20 +1,57 @@
 import js from '@eslint/js'
-import globals from 'globals'
+import { defineConfig, globalIgnores } from 'eslint/config'
+import eslintConfigPrettier from 'eslint-config-prettier'
+import checkFile from 'eslint-plugin-check-file'
+import jsxA11y from 'eslint-plugin-jsx-a11y'
 import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
+import simpleImportSort from 'eslint-plugin-simple-import-sort'
+import globals from 'globals'
 import tseslint from 'typescript-eslint'
-import checkFile from 'eslint-plugin-check-file'
-import eslintConfigPrettier from 'eslint-config-prettier'
-import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
   globalIgnores(['dist', 'coverage', 'node_modules']),
 
   {
+    files: ['**/*.{js,jsx,mjs,cjs,ts,tsx}'],
+    extends: [js.configs.recommended],
+    plugins: {
+      'simple-import-sort': simpleImportSort,
+    },
+    rules: {
+      'no-var': 'error',
+      'prefer-const': 'error',
+      eqeqeq: ['error', 'always'],
+      'no-debugger': 'error',
+      'no-console': ['warn', { allow: ['warn', 'error'] }],
+      'simple-import-sort/imports': 'error',
+      'simple-import-sort/exports': 'error',
+    },
+  },
+
+  {
+    files: ['*.config.{js,mjs,cjs,ts}'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+
+  {
+    files: ['src/**/*.{js,jsx,ts,tsx}'],
+    languageOptions: {
+      globals: globals.browser,
+    },
+  },
+
+  {
+    files: ['**/*.{jsx,tsx}'],
+    extends: [jsxA11y.flatConfigs.recommended],
+  },
+
+  {
     files: ['**/*.{ts,tsx}'],
 
     extends: [
-      js.configs.recommended,
       tseslint.configs.recommended,
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
@@ -22,7 +59,6 @@ export default defineConfig([
 
     languageOptions: {
       ecmaVersion: 2022,
-      globals: globals.browser,
     },
 
     plugins: {
@@ -30,14 +66,6 @@ export default defineConfig([
     },
 
     rules: {
-      // Calidad general
-      'no-var': 'error',
-      'prefer-const': 'error',
-      eqeqeq: ['error', 'always'],
-      'no-debugger': 'error',
-      'no-console': ['warn', { allow: ['warn', 'error'] }],
-      curly: ['error', 'all'],
-
       // TypeScript
       '@typescript-eslint/no-explicit-any': 'error',
 
@@ -153,4 +181,11 @@ export default defineConfig([
 
   // Evitar conflictos entre ESLint y Prettier
   eslintConfigPrettier,
+
+  // Prettier conserva las llaves que exige esta opción.
+  {
+    rules: {
+      curly: ['error', 'all'],
+    },
+  },
 ])
