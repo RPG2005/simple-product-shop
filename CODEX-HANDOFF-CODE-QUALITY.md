@@ -1,44 +1,91 @@
-# Transferencia a Codex — Calidad de código
+# Codex handoff for code quality
 
-## Proyecto
+**English** · [Español](./CODEX-HANDOFF-CODE-QUALITY.es.md)
 
-- Workspace: MasterIA (el usuario lo denomina MaterIA en la solicitud).
-- Proyecto: `calidad/simple-product-shop`.
-- Ruta probable en Windows: `C:\docker\MasterIA\calidad\simple-product-shop` (verificar).
-- Stack: Vite, React, TypeScript, pnpm. Tailwind y Vitest: comprobar instalación actual.
+> Historical record of the original code quality proposal. For current setup and checks, see the
+> [README](./README.md) and [repository conventions](./AGENTS.md).
 
-## Objetivo
+## Project
 
-Homogeneizar formato, nomenclatura, calidad y validaciones de HTML, CSS, TS, TSX, JS, JSON, YAML y Markdown. Aplicar las reglas tanto al código manual como al generado por IA.
+- **Workspace** `MasterIA`, referred to as `MaterIA` in the original request.
+- **Project** `calidad/simple-product-shop`.
+- **Likely Windows path** `C:\docker\MasterIA\calidad\simple-product-shop`. Verify it first.
+- **Stack** Vite, React, TypeScript, and pnpm. Check whether Tailwind and Vitest are installed.
 
-## Instrucción para Codex
+## Objective
 
-Inspecciona primero package.json, lockfile, configuración ESLint, TypeScript, Vite, Tailwind, Vitest, Git y VS Code. Conserva configuraciones existentes y cambios del usuario. No cambies de rama si hay trabajo pendiente ni hagas commits sin autorización. Propón un plan y aplica cambios compatibles con las versiones instaladas. No añadas dependencias duplicadas.
+Standardize formatting, naming, and validation across HTML, CSS, TS, TSX, JS, JSON, YAML, and
+Markdown. Apply the same rules to handwritten and AI-generated code.
 
-## Convenciones acordadas como propuesta
+## Instructions for Codex
 
-- UTF-8, LF, 2 espacios, sin tabuladores, salto final y sin espacios sobrantes (excepto Markdown cuando sean significativos).
-- Prettier: printWidth 100, semi false, singleQuote true, jsxSingleQuote false, trailingComma all, arrowParens always, bracketSpacing true, endOfLine lf.
-- Identificadores en inglés. Variables, funciones y parámetros camelCase; componentes, clases, interfaces, tipos y enums PascalCase; constantes globales UPPER_SNAKE_CASE; sin prefijo I en interfaces.
-- Booleanos descriptivos is/has/can/should; manejadores handle; callbacks on; hooks use.
-- Directorios kebab-case; componentes y páginas PascalCase.tsx; main.tsx e index.tsx excepciones; utilidades y hooks camelCase.ts; tipos product.types.ts; tests con sufijo .test.ts(x); CSS general kebab-case, CSS Modules ProductCard.module.css; imágenes y HTML kebab-case.
-- CSS: clases, IDs, propiedades personalizadas y keyframes kebab-case. Respetar sintaxis de Tailwind y excepciones de terceros.
-- Conventional Commits.
+Start by inspecting `package.json`, the lockfile, and the ESLint, TypeScript, Vite, Tailwind,
+Vitest, Git, and VS Code configurations. Preserve the existing configuration and the user's
+changes. Avoid switching branches while work is pending and obtain authorization before making
+commits. Propose a plan and apply changes compatible with the installed versions. Avoid duplicate
+dependencies.
 
-## Implementación
+## Proposed conventions
 
-1. Crear o actualizar .editorconfig, .gitattributes, .prettierrc.json y .prettierignore. Excluir lockfiles, dependencias, dist, coverage y archivos generados. Preservar finales CRLF para .bat/.cmd si corresponde.
-2. Ampliar ESLint Flat Config existente: preservar reglas Vite, React Hooks y Refresh. Instalar prettier, eslint-config-prettier y eslint-plugin-check-file si faltan. Configurar naming-convention, consistent-type-imports, no-explicit-any, no-unused-vars, no-var, prefer-const, eqeqeq, no-debugger, curly. Configurar nombres de archivos y carpetas, contemplando declaraciones .d.ts, tests y excepciones reales. Añadir comprobación de archivos no TS mediante una herramienta compatible si es necesario. Verificar los patrones con ejemplos válidos e inválidos; no asumir que ESLint renombra archivos.
-3. Configurar stylelint y stylelint-config-standard; comprobar reglas y directivas específicas de la versión Tailwind. Si Tailwind 4 está instalado, incorporar prettier-plugin-tailwindcss con tailwindStylesheet apuntando al CSS principal real. Añadir HTMLHint si se requiere validación HTML adicional.
-4. Revisar tsconfig.app.json: strict, noUnusedLocals, noUnusedParameters, noImplicitReturns, noFallthroughCasesInSwitch, noUncheckedIndexedAccess, exactOptionalPropertyTypes, forceConsistentCasingInFileNames, allowUnreachableCode false, allowUnusedLabels false. Evaluar impacto y conservar opciones Vite. No relajar reglas para ocultar errores.
-5. Configurar .vscode/settings.json y extensions.json: Prettier al guardar, ESLint y Stylelint fixes, 2 espacios, LF, regla visual 100, extensiones Prettier, ESLint, EditorConfig, Stylelint, Tailwind (si procede), Vitest (si procede). Comprobar soporte del formateador por lenguaje.
-6. Añadir scripts conservando los existentes: format (prettier . --write), format:check (prettier . --check), lint (eslint . --max-warnings 0), lint:fix (eslint . --fix), lint:css y lint:css:fix (stylelint src/**/*.css), typecheck (tsc -b), quality (format:check + lint + lint:css + typecheck), quality:fix (lint:fix + lint:css:fix + format). Ajustar según archivos reales y plataforma.
-7. Configurar Husky + lint-staged: pre-commit comprueba solo archivos staged, ESLint/Stylelint según extensión y Prettier. Commitlint con @commitlint/config-conventional y commit-msg. No ejecutar inicializaciones destructivas sobre hooks existentes.
-8. Crear o ampliar AGENTS.md y CONTRIBUTING.md con convenciones anteriores, reglas de React, separación lógica/UI, tests AAA, pnpm, prohibición de cambios ajenos al objetivo y controles de calidad. No sobrescribir instrucciones existentes.
-9. Crear workflow GitHub Actions de calidad con versiones Node y pnpm compatibles, instalación frozen-lockfile, pnpm quality, tests no interactivos y build. Verificar acciones vigentes.
-10. Ejecutar validaciones: pnpm quality:fix (solo en alcance autorizado), pnpm quality, tests y build. Documentar resultados y errores pendientes. Revisar git diff.
+- Use UTF-8, LF line endings, two spaces, a final newline, and no tabs or trailing whitespace.
+  Preserve significant trailing whitespace in Markdown.
+- Set Prettier to `printWidth: 100`, `semi: false`, `singleQuote: true`, `jsxSingleQuote: false`,
+  `trailingComma: all`, `arrowParens: always`, `bracketSpacing: true`, and `endOfLine: lf`.
+- Use English identifiers. Use camelCase for variables, functions, and parameters, PascalCase for
+  components, classes, interfaces, types, and enums, and UPPER_SNAKE_CASE for global constants.
+  Avoid the `I` prefix on interfaces.
+- Use descriptive prefixes such as `is`, `has`, `can`, and `should` for booleans. Prefix event
+  handlers with `handle`, callbacks with `on`, and hooks with `use`.
+- Use kebab-case for directories. Name component and page files in PascalCase, with `main.tsx`
+  and `index.tsx` as exceptions. Use camelCase for utilities and hooks, names such as
+  `product.types.ts` for types, and the `.test.ts` or `.test.tsx` suffix for tests. Use
+  kebab-case for general CSS files, images, and HTML. Name CSS Modules like `ProductCard.module.css`.
+- Use kebab-case for CSS classes, IDs, custom properties, and keyframes. Respect Tailwind syntax
+  and third-party naming exceptions.
+- Use Conventional Commits.
 
-## Ejemplo de referencia
+## Implementation plan
+
+1. Create or update `.editorconfig`, `.gitattributes`, `.prettierrc.json`, and `.prettierignore`.
+   Exclude lockfiles, dependencies, `dist`, `coverage`, and generated files from formatting.
+   Preserve CRLF line endings for `.bat` and `.cmd` files where appropriate.
+2. Extend the existing ESLint flat configuration and keep the Vite, React Hooks, and React
+   Refresh rules. Install Prettier, `eslint-config-prettier`, and `eslint-plugin-check-file`
+   if missing. Configure naming, type-only imports, and rules such as `no-explicit-any`,
+   `no-unused-vars`, `no-var`, `prefer-const`, `eqeqeq`, `no-debugger`, and `curly`. Check file
+   and directory names, accounting for `.d.ts`, test files, and legitimate exceptions. Add
+   checks for non-TypeScript files with a compatible tool if needed. Verify naming patterns
+   with valid and invalid examples. Rename files yourself when ESLint reports a naming issue.
+3. Configure Stylelint and `stylelint-config-standard`. Check the rules and directives for the
+   installed Tailwind version. If Tailwind 4 is installed, configure `prettier-plugin-tailwindcss`
+   and point `tailwindStylesheet` to the actual main stylesheet. Add HTMLHint if the project
+   needs further HTML validation.
+4. Review `tsconfig.app.json` for `strict`, `noUnusedLocals`, `noUnusedParameters`,
+   `noImplicitReturns`, `noFallthroughCasesInSwitch`, `noUncheckedIndexedAccess`,
+   `exactOptionalPropertyTypes`, `forceConsistentCasingInFileNames`, and both
+   `allowUnreachableCode` and `allowUnusedLabels` set to `false`. Assess the impact and preserve
+   the Vite options. Address errors while keeping the agreed rules.
+5. Configure `.vscode/settings.json` and `.vscode/extensions.json` for Prettier on save, ESLint
+   and Stylelint fixes, two spaces, LF, and a ruler at column 100. Recommend the Prettier, ESLint,
+   EditorConfig, Stylelint, and applicable Tailwind and Vitest extensions. Check formatter
+   support for each language.
+6. Preserve existing scripts and add `format` (`prettier . --write`), `format:check`
+   (`prettier . --check`), `lint` (`eslint . --max-warnings 0`), `lint:fix` (`eslint . --fix`),
+   `lint:css` and `lint:css:fix` for `src/**/*.css`, and `typecheck` (`tsc -b`). Run format,
+   ESLint, Stylelint, and type checks through `quality`. Run ESLint fixes, Stylelint fixes, and
+   formatting through `quality:fix`. Adapt the commands to the actual files and platform.
+7. Set up Husky and lint-staged to run ESLint, Stylelint, or Prettier on staged files according
+   to their extension. Validate commit messages with `@commitlint/config-conventional` in
+   `commit-msg`. Preserve existing hooks during setup.
+8. Add or extend `AGENTS.md` and `CONTRIBUTING.md` with the conventions, React guidance, separation
+   of business logic and UI, Arrange, Act, Assert tests, pnpm, focused changes, and quality checks.
+   Preserve existing instructions.
+9. Add a GitHub Actions quality workflow with compatible versions of Node and pnpm, a frozen
+   lockfile install, `pnpm quality`, non-interactive tests, and a build. Verify the action versions.
+10. Run `pnpm quality:fix` within the authorized scope, followed by `pnpm quality`, tests, and a
+    build. Review the Git diff and record results and any outstanding errors.
+
+## Reference example
 
 ```ts
 export interface CartItem {
@@ -51,12 +98,19 @@ export function calculateSubtotal(items: readonly CartItem[]): number {
 }
 ```
 
-Test de Vitest: artículos de 10 x 2 y 5.5 x 1 deben sumar 25.5; patrón Arrange, Act, Assert. No modificar la lógica existente solo por este ejemplo.
+A Vitest test using Arrange, Act, Assert should verify that two items priced at 10 and one priced
+at 5.5 produce a subtotal of 25.5. Keep existing application logic unless the requested work calls
+for a change.
 
-## Estado y límites
+## Status when this document was written
 
-Esta es una transferencia de las propuestas de la conversación, no una configuración ya aplicada ni validada. No se ha inspeccionado el repositorio desde el chat. La versión exacta de dependencias, rama activa y reglas existentes deben confirmarse en Codex. La propuesta anterior de ESLint permitía algunas excepciones de nomenclatura amplias; revisar y probar antes de afirmar cumplimiento completo. No se han ejecutado tests.
+The original handoff recorded proposals from the conversation before implementation or validation.
+The chat had not inspected the repository or run tests. It asked Codex to confirm the installed
+dependency versions, active branch, and effective rules. An earlier ESLint proposal allowed some
+broad naming exceptions that would need review and testing before claiming full enforcement.
 
-## Resultado esperado
+## Expected outcome
 
-Configuraciones reproducibles y compatibles, documentación de convenciones, controles locales y CI, listado de archivos modificados, resultados reales de validación y problemas pendientes. Mantener el proyecto apto para reutilizar como plantilla Vite React TS en el futuro.
+Reproducible, compatible configuration, documented conventions, local and CI checks, a list of
+changed files, actual validation results, and any remaining issues. Keep the project reusable as a
+Vite, React, and TypeScript template.

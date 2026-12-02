@@ -1,5 +1,7 @@
 # AGENTS.md
 
+**English** · [Español](./AGENTS.es.md)
+
 ## Project
 
 - Name: simple-product-shop
